@@ -19,37 +19,37 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class BeanConfig {
     @Bean
-    public String[] whiteListedUrls(){
-        return new String[]{
-            "/api/auth/login",
-            "/api/auth/register",
-            "/api/auth/renew-token",
-            "/api/keepAlive",
-            "/v2/api-docs",
-            "/v3/api-docs",
-            "/v3/api-docs/**",
-            "/swagger-resources",
-            "/swagger-resources/**",
-            "/configuration/ui",
-            "/configuration/security",
-            "/swagger-ui/**",
-            "/swagger-ui/*",
-            "/webjars/**",
-            "/swagger-ui.html",
-            "/api/canchas",
+    public String[] whiteListedUrls() {
+        return new String[] {
+                "/api/auth/login",
+                "/api/auth/register",
+                "/api/auth/renew-token",
+                "/api/keepAlive",
+                "/v2/api-docs",
+                "/v3/api-docs",
+                "/v3/api-docs/**",
+                "/swagger-resources",
+                "/swagger-resources/**",
+                "/configuration/ui",
+                "/configuration/security",
+                "/swagger-ui/**",
+                "/swagger-ui/*",
+                "/webjars/**",
+                "/swagger-ui.html",
+                "/api/canchas",
                 "/api/partidos",
                 "/api/partidos/jugadores",
-            "/api/partidos/equipo"
+                "/api/partidos/equipo",
         };
     }
 
     @Bean
-    public PasswordEncoder passwordEncoder(){
+    public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
-    public UserDetailsService userDetailsService(UserService userService){
+    public UserDetailsService userDetailsService(UserService userService) {
         return userService::findUserByEmail;
     }
 
@@ -58,19 +58,17 @@ public class BeanConfig {
         return config.getAuthenticationManager();
     }
 
-
     @Bean
     public LogoutHandler logoutHandler(TokenService tokenService) throws IOException {
         return (request, response, authentication) -> {
             try {
                 String header = request.getHeader("Authorization");
-                if(header != null && header.startsWith("Bearer ")) {
+                if (header != null && header.startsWith("Bearer ")) {
                     String token = header.substring(7);
                     tokenService.revokeToken(token);
-                }
-                else throw new TokenNotFoundException("Token is null");
-            }
-            catch (Exception e){
+                } else
+                    throw new TokenNotFoundException("Token is null");
+            } catch (Exception e) {
                 try {
                     response.getWriter().write("Access denied");
                     response.setStatus(401);

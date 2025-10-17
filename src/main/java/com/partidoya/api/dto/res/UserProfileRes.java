@@ -1,0 +1,15 @@
+package com.partidoya.api.dto.res;
+
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
+import lombok.Data;
+
+@Data
+public class UserProfileRes {
+    private Long id;
+    private String name;
+    private String surname;
+    private String location;
+    private String description;
+
+}

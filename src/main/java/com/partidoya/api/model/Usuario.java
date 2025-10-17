@@ -20,7 +20,10 @@ public class Usuario implements UserDetails {
     private Long id;
     private String email;
     private String password;
-
+    private String name;
+    private String surname;
+    private String location;
+    private String description;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
