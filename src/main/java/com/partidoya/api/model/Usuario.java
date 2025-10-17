@@ -22,7 +22,10 @@ public class Usuario implements UserDetails {
     private String password;
     private String name;
     private String surname;
+    private String userIdentifier;
     private String location;
+    private String playStyle;
+    private String preferedPosition;
     private String description;
 
     @Override

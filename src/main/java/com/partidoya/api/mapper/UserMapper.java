@@ -29,10 +29,16 @@ public interface UserMapper {
             usuario.setName(userProfileReq.getName());
         if (userProfileReq.getSurname() != null)
             usuario.setSurname(userProfileReq.getSurname());
-        if (userProfileReq.getLocation() != null)
+        if (userProfileReq.getUserIdentifier() != null)
+            usuario.setUserIdentifier(userProfileReq.getUserIdentifier());
+        if (userProfileReq.getUserIdentifier() != null)
             usuario.setLocation(userProfileReq.getLocation());
         if (userProfileReq.getDescription() != null)
             usuario.setDescription(userProfileReq.getDescription());
+        if (userProfileReq.getPreferedPosition() != null)
+            usuario.setPreferedPosition(userProfileReq.getPreferedPosition());
+        if (userProfileReq.getPlayStyle() != null)
+            usuario.setPlayStyle(userProfileReq.getPlayStyle());
 
     }
 }
