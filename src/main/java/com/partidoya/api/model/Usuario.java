@@ -27,6 +27,8 @@ public class Usuario implements UserDetails {
     private String playStyle;
     private String preferedPosition;
     private String description;
+    @OneToMany(mappedBy = "usuario")
+    private List<Participacion> participaciones;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

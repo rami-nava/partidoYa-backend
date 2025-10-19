@@ -1,9 +1,6 @@
 package com.partidoya.api.model;
 
-import jakarta.persistence.DiscriminatorValue;
-import jakarta.persistence.ElementCollection;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
+import jakarta.persistence.*;
 import lombok.Data;
 
 import java.util.List;
@@ -15,5 +12,6 @@ public class PartidoJugadores extends Partido{
     private Integer jugadoresFaltantes;
     @ElementCollection(fetch = FetchType.EAGER)
     private List<String> posicionesFaltantes;
-    //private List<Participacion> jugadores;
+    @OneToMany(mappedBy = "partido", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Participacion> jugadores;
 }

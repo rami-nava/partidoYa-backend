@@ -24,5 +24,5 @@ public abstract class Partido {
     @JoinColumn(name="cancha_id")
     private Cancha cancha;
     private String barrio;
-    //private Participacion participacion;
+    private Usuario organizador;
 }
