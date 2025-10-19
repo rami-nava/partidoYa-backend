@@ -1,5 +1,8 @@
 package com.partidoya.api.controller;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,12 +37,16 @@ public class UserController {
     }
 
     @PostMapping("/profile")
-    public ResponseEntity<UserProfileRes> Update(@RequestBody UserProfileReq profile) {
+    public ResponseEntity<Map<String, String>> Update(@RequestBody UserProfileReq profile) {
 
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
         System.out.println("Updating profile" + user.getUsername());
         System.out.println("Updating profile" + profile);
-        return ResponseEntity.ok(userService.updateUserProfile(user.getId(), profile));
+
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "Profile updated successfully");
+        userService.updateUserProfile(user.getId(), profile);
+        return ResponseEntity.ok(response);
     }
 }
