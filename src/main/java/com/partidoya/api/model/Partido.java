@@ -24,5 +24,7 @@ public abstract class Partido {
     @JoinColumn(name="cancha_id")
     private Cancha cancha;
     private String barrio;
+    @ManyToOne
+    @JoinColumn(name="organizador_id")
     private Usuario organizador;
 }

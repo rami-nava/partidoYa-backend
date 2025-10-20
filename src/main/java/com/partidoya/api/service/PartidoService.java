@@ -24,13 +24,16 @@ public class PartidoService {
     private final PartidoMapper partidoMapper;
     private final ParticipacionRepo participacionRepo;
 
-    public PartidoRes create(PartidoReq partidoReq) {
-        return partidoMapper.toRes(partidoRepo.save(partidoMapper.toEntity(partidoReq)));
+    public PartidoRes create(PartidoReq partidoReq, Usuario user) {
+        Partido partido = partidoMapper.toEntity(partidoReq);
+        partido.setOrganizador(user);
+        partidoRepo.save(partido);
+        return partidoMapper.toRes(partido);
     }
 
     public List<PartidoJugRes> getPartidosJug(Usuario user) {
         List<PartidoJugadores> partidos = partidoRepo.findAll().stream()
-                .filter(p -> p instanceof PartidoJugadores)
+                .filter(p -> p instanceof PartidoJugadores && !p.getOrganizador().getId().equals(user.getId()))
                 .map(p -> (PartidoJugadores) p)
                 .filter(pj -> pj.getJugadoresFaltantes() > 0 && pj.getJugadores().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
                 .collect(Collectors.toList());
@@ -38,9 +41,9 @@ public class PartidoService {
         return partidos.stream().map(partidoMapper::toRes).map(p->((PartidoJugRes) p)).toList();
     }
 
-    public List<PartidoEquiRes> getPartidosEqui() {
+    public List<PartidoEquiRes> getPartidosEqui(Usuario user) {
         List<PartidoEquipo> partidos = partidoRepo.findAll().stream()
-                .filter(p -> p instanceof PartidoEquipo)
+                .filter(p -> p instanceof PartidoEquipo && !p.getOrganizador().getId().equals(user.getId()))
                 .map(p -> (PartidoEquipo) p)
                 .filter(pe -> pe.getRepresentante() == null)
                 .collect(Collectors.toList());
@@ -84,7 +87,7 @@ public class PartidoService {
             partido.setJugadoresFaltantes(partido.getJugadoresFaltantes() - 1);
         }
 
-        partido.setPosicionesFaltantes(partido.getPosicionesFaltantes().stream().filter(pos -> pos != posicion).collect(Collectors.toList()));
+        partido.getPosicionesFaltantes().remove(posicion); //Elimina solo una instancia de esa posicion
 
         partidoRepo.save(partido);
     }
@@ -95,6 +98,51 @@ public class PartidoService {
 
         partido.setRepresentante(user);
         partidoRepo.save(partido);
+    }
+
+    public void leaveMatch(Usuario user, Integer idPartido){
+        Partido partido = partidoRepo.findById(idPartido).
+                orElseThrow(() -> new IllegalArgumentException("Match with id: " + idPartido + " not found"));
+
+
+
+        if(partido instanceof PartidoJugadores){
+
+            Optional<Participacion> participacionOptional = ((PartidoJugadores) partido)
+                            .getJugadores()
+                            .stream()
+                            .filter(j-> j.getUsuario().getId().equals(user.getId()))
+                            .findFirst();
+
+
+            Participacion participacion = participacionOptional
+                    .orElseThrow(() -> new IllegalArgumentException("User participation in match with id: " + idPartido + " not found"));
+
+
+
+            ((PartidoJugadores) partido).setJugadores(((PartidoJugadores) partido)
+                    .getJugadores()
+                    .stream()
+                    .filter(j->!j.getUsuario().getId().equals(user.getId()))
+                    .collect(Collectors.toList()));
+
+
+            ((PartidoJugadores) partido).setJugadoresFaltantes(((PartidoJugadores) partido).getJugadoresFaltantes() + 1);
+
+
+
+            if(participacion.getPosicion() != "COMODÍN")
+                ((PartidoJugadores) partido).getPosicionesFaltantes().add(participacion.getPosicion());
+
+
+            participacionRepo.delete(participacion);
+            partidoRepo.save(partido);
+
+        }else if(partido instanceof PartidoEquipo){
+            ((PartidoEquipo) partido).setRepresentante(null);
+            partidoRepo.save(partido);
+        }
+
     }
 
 }

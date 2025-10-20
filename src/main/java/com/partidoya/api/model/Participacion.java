@@ -8,7 +8,7 @@ import lombok.Data;
 public class Participacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
     private String posicion;
     @ManyToOne
     @JoinColumn(name = "jugador_id")

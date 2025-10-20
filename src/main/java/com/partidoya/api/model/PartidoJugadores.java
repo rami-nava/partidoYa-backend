@@ -12,6 +12,6 @@ public class PartidoJugadores extends Partido{
     private Integer jugadoresFaltantes;
     @ElementCollection(fetch = FetchType.EAGER)
     private List<String> posicionesFaltantes;
-    @OneToMany(mappedBy = "partido", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "partido", cascade = CascadeType.ALL)
     private List<Participacion> jugadores;
 }

@@ -26,8 +26,8 @@ public class PartidosController {
     private final PartidoService partidoService;
     @PostMapping()
     public ResponseEntity<PartidoRes> save(@RequestBody PartidoReq partido) {
-        System.out.println("NUEVO PARTIDO");
-        return new ResponseEntity<>(partidoService.create(partido), HttpStatus.CREATED);
+        Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return new ResponseEntity<>(partidoService.create(partido, user), HttpStatus.CREATED);
     }
 
     @GetMapping("/jugadores")
@@ -38,7 +38,8 @@ public class PartidosController {
 
     @GetMapping("/equipo")
     public ResponseEntity<List<PartidoEquiRes>> findAllEqui() {
-        return ResponseEntity.ok(partidoService.getPartidosEqui());
+        Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return ResponseEntity.ok(partidoService.getPartidosEqui(user));
     }
 
 
@@ -75,5 +76,13 @@ public class PartidosController {
 
         return ResponseEntity.ok(partidoService.getUserTeamMatches(user));
 
+    }
+
+    @PostMapping("/cancelar/{idPartido}")
+    public ResponseEntity<Void> leaveMatch(@PathVariable Integer idPartido){
+        Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        partidoService.leaveMatch(user, idPartido);
+
+        return ResponseEntity.ok().build();
     }
 }
