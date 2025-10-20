@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: ${DB_URL}
-    username: ${DB_USER}
-    password: ${DB_PASSWORD}
+    url: jdbc:postgresql://dpg-d3lf3eggjchc73cc53p0-a.oregon-postgres.render.com/partidodb?sslmode=require
+    username: centurion 
+    password: OBYTX0vG3S1lIBOdFWTlBy18BV1drkN6
 
   jpa:
     hibernate:
