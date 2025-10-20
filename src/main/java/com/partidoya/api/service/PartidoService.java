@@ -131,7 +131,7 @@ public class PartidoService {
 
 
 
-            if(participacion.getPosicion() != "COMODÍN")
+            if(!participacion.getPosicion().equals("COMODÍN"))
                 ((PartidoJugadores) partido).getPosicionesFaltantes().add(participacion.getPosicion());
 
 
