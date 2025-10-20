@@ -35,11 +35,7 @@ public class BeanConfig {
                 "/swagger-ui/**",
                 "/swagger-ui/*",
                 "/webjars/**",
-                "/swagger-ui.html",
-                "/api/canchas",
-                "/api/partidos",
-                "/api/partidos/jugadores",
-                "/api/partidos/equipo",
+                "/swagger-ui.html"
         };
     }
 
