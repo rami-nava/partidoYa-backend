@@ -85,4 +85,13 @@ public class PartidosController {
 
         return ResponseEntity.ok().build();
     }
+
+    @PostMapping("/descartar/{idPartido}")
+    public ResponseEntity<Void> discardMatch(@PathVariable Integer idPartido){
+        Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        partidoService.discardMatch(user,idPartido);
+
+        return ResponseEntity.ok().build();
+    }
 }

@@ -29,6 +29,8 @@ public class Usuario implements UserDetails {
     private String description;
     @OneToMany(mappedBy = "usuario")
     private List<Participacion> participaciones;
+    @OneToMany(mappedBy = "usuario")
+    private List<Descarte> descartes;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

@@ -5,6 +5,7 @@ import lombok.Data;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 
 @Data
@@ -27,4 +28,6 @@ public abstract class Partido {
     @ManyToOne
     @JoinColumn(name="organizador_id")
     private Usuario organizador;
+    @OneToMany(mappedBy = "partido", cascade = CascadeType.ALL)
+    private List<Descarte> descartes;
 }

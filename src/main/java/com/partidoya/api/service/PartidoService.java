@@ -6,6 +6,7 @@ import com.partidoya.api.dto.res.PartidoJugRes;
 import com.partidoya.api.dto.res.PartidoRes;
 import com.partidoya.api.mapper.PartidoMapper;
 import com.partidoya.api.model.*;
+import com.partidoya.api.repository.DescarteRepo;
 import com.partidoya.api.repository.ParticipacionRepo;
 import com.partidoya.api.repository.PartidoRepo;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ public class PartidoService {
     private final PartidoRepo partidoRepo;
     private final PartidoMapper partidoMapper;
     private final ParticipacionRepo participacionRepo;
+    private final DescarteRepo descarteRepo;
 
     public PartidoRes create(PartidoReq partidoReq, Usuario user) {
         Partido partido = partidoMapper.toEntity(partidoReq);
@@ -36,6 +38,7 @@ public class PartidoService {
                 .filter(p -> p instanceof PartidoJugadores && !p.getOrganizador().getId().equals(user.getId()))
                 .map(p -> (PartidoJugadores) p)
                 .filter(pj -> pj.getJugadoresFaltantes() > 0 && pj.getJugadores().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
+                .filter(pj -> pj.getDescartes().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
                 .collect(Collectors.toList());
 
         return partidos.stream().map(partidoMapper::toRes).map(p->((PartidoJugRes) p)).toList();
@@ -46,6 +49,7 @@ public class PartidoService {
                 .filter(p -> p instanceof PartidoEquipo && !p.getOrganizador().getId().equals(user.getId()))
                 .map(p -> (PartidoEquipo) p)
                 .filter(pe -> pe.getRepresentante() == null)
+                .filter(pe -> pe.getDescartes().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
                 .collect(Collectors.toList());
 
         return partidos.stream().map(partidoMapper::toRes).map(p->((PartidoEquiRes) p)).toList();
@@ -145,4 +149,14 @@ public class PartidoService {
 
     }
 
+    public void discardMatch(Usuario user, Integer idPartido){
+        Partido partido = partidoRepo.findById(idPartido).
+                orElseThrow(() -> new IllegalArgumentException("Match with id: " + idPartido + " not found"));
+
+        Descarte descarte = new Descarte();
+        descarte.setUsuario(user);
+        descarte.setPartido(partido);
+
+        descarteRepo.save(descarte);
+    }
 }
