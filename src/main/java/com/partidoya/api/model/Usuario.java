@@ -7,6 +7,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 @Entity
 @Getter
@@ -23,9 +24,13 @@ public class Usuario implements UserDetails {
     private String name;
     private String surname;
     private String userIdentifier;
-    private String location;
-    private String playStyle;
-    private String preferedPosition;
+    @ManyToOne
+    @JoinColumn(name = "barrio_id")
+    private Barrio location;
+    @Enumerated(EnumType.STRING)
+    private PlayStyle playStyle;
+    @Enumerated(EnumType.STRING)
+    private Position preferedPosition;
     private String description;
     @OneToMany(mappedBy = "usuario")
     private List<Participacion> participaciones;
@@ -43,6 +48,14 @@ public class Usuario implements UserDetails {
     @Override
     public String getUsername() {
         return this.email;
+    }
+
+    public String getPlayStyleOption() {
+        return this.playStyle.getDisplayName();
+    }
+
+    public String getPreferedPositionOption() {
+        return this.preferedPosition.getDisplayName();
     }
 
     @Override
