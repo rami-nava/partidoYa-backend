@@ -2,18 +2,12 @@ package com.partidoya.api.controller;
 
 import com.partidoya.api.dto.req.ParticipacionReq;
 import com.partidoya.api.dto.req.PartidoReq;
-import com.partidoya.api.dto.req.UserProfileReq;
-import com.partidoya.api.dto.res.ParticipacionRes;
-import com.partidoya.api.dto.res.PartidoEquiRes;
-import com.partidoya.api.dto.res.PartidoJugRes;
 import com.partidoya.api.dto.res.PartidoRes;
-import com.partidoya.api.model.Participacion;
 import com.partidoya.api.model.Usuario;
 import com.partidoya.api.service.PartidoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,13 +25,13 @@ public class PartidosController {
     }
 
     @GetMapping("/jugadores")
-    public ResponseEntity<List<PartidoJugRes>> findAllJug() {
+    public ResponseEntity<List<PartidoRes>> findAllJug() {
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         return ResponseEntity.ok(partidoService.getPartidosJug(user));
     }
 
     @GetMapping("/equipo")
-    public ResponseEntity<List<PartidoEquiRes>> findAllEqui() {
+    public ResponseEntity<List<PartidoRes>> findAllEqui() {
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         return ResponseEntity.ok(partidoService.getPartidosEqui(user));
     }
@@ -63,18 +57,33 @@ public class PartidosController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/usuario/jugadores")
-    public ResponseEntity<List<PartidoJugRes>> findUserPlayerMatches(){
+   /* @GetMapping("/usuario/jugadores")
+    public ResponseEntity<List<PartidoRes>> findUserPlayerMatches(){
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
         return ResponseEntity.ok(partidoService.getUserPlayerMatches(user));
     }
 
     @GetMapping("/usuario/equipo")
-    public ResponseEntity<List<PartidoEquiRes>> findUserTeamMatches(){
+    public ResponseEntity<List<PartidoRes>> findUserTeamMatches(){
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
         return ResponseEntity.ok(partidoService.getUserTeamMatches(user));
+
+    }*/
+
+    @GetMapping("/usuario/jugador")
+    public ResponseEntity<List<PartidoRes>> findUserMatchesAsPlayer(){
+        Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        return ResponseEntity.ok(partidoService.getUserMatchesAsPlayer(user));
+
+    }
+    @GetMapping("/usuario/organizador")
+    public ResponseEntity<List<PartidoRes>> findUserMatchesAsOrganizer(){
+        Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        return ResponseEntity.ok(partidoService.getUserMatchesAsOrganizer(user));
 
     }
 
@@ -91,6 +100,14 @@ public class PartidosController {
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
         partidoService.discardMatch(user,idPartido);
+
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/suspender/{idPartido}")
+    public ResponseEntity<Void> suspendMatch(@PathVariable Integer idPartido){
+        Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        partidoService.suspendMatch(user, idPartido);
 
         return ResponseEntity.ok().build();
     }

@@ -1,10 +1,6 @@
 package com.partidoya.api.mapper;
 
-import com.partidoya.api.dto.req.PartidoEquiReq;
-import com.partidoya.api.dto.req.PartidoJugReq;
 import com.partidoya.api.dto.req.PartidoReq;
-import com.partidoya.api.dto.res.PartidoEquiRes;
-import com.partidoya.api.dto.res.PartidoJugRes;
 import com.partidoya.api.dto.res.PartidoRes;
 import com.partidoya.api.model.Partido;
 import com.partidoya.api.model.PartidoEquipo;
@@ -15,42 +11,35 @@ import org.mapstruct.Mapper;
 public interface PartidoMapper {
 
    default PartidoRes toRes(Partido partido) {
-        if (partido instanceof PartidoJugadores) {
-            PartidoJugRes pj = new PartidoJugRes();
+            PartidoRes pr = new PartidoRes();
 
-            pj.setId(partido.getId());
-            pj.setFecha(partido.getFecha());
-            pj.setDia(partido.getDia());
-            pj.setHorario(partido.getHorario());
-            pj.setDuracion(partido.getDuracion());
-            pj.setFormato(partido.getFormato());
-            pj.setCancha(partido.getCancha());
-            pj.setBarrio(partido.getBarrio());
-            pj.setTipo("jugadores");
-            pj.setJugadoresFaltantes(((PartidoJugadores) partido).getJugadoresFaltantes());
-            pj.setPosicionesFaltantes(((PartidoJugadores) partido).getPosicionesFaltantes());
-            return pj;
-        } else if (partido instanceof PartidoEquipo) {
-            PartidoEquiRes pe = new PartidoEquiRes();
+            pr.setId(partido.getId());
+            pr.setFecha(partido.getFecha());
+            pr.setDia(partido.getDia());
+            pr.setHorario(partido.getHorario());
+            pr.setDuracion(partido.getDuracion());
+            pr.setFormato(partido.getFormato());
+            pr.setCancha(partido.getCancha());
+            pr.setBarrio(partido.getBarrio());
 
-            pe.setId(partido.getId());
-            pe.setFecha(partido.getFecha());
-            pe.setDia(partido.getDia());
-            pe.setHorario(partido.getHorario());
-            pe.setDuracion(partido.getDuracion());
-            pe.setFormato(partido.getFormato());
-            pe.setCancha(partido.getCancha());
-            pe.setBarrio(partido.getBarrio());
-            pe.setTipo("equipo");
-            return pe;
-        } else {
-            throw new IllegalArgumentException("Tipo de partido desconocido");
-        }
+            if (partido instanceof PartidoJugadores) {
+                pr.setTipo("jugadores");
+                pr.setJugadoresFaltantes(((PartidoJugadores) partido).getJugadoresFaltantes());
+                pr.setPosicionesFaltantes(((PartidoJugadores) partido).getPosicionesFaltantes());
+
+            } else if (partido instanceof PartidoEquipo) {
+                pr.setTipo("equipo");
+                pr.setHayRepresentante(((PartidoEquipo) partido).getRepresentante() != null);
+            } else {
+                throw new IllegalArgumentException("Tipo de partido desconocido");
+            }
+
+            return pr;
     }
 
 
    default Partido toEntity(PartidoReq partidoReq) {
-        if (partidoReq instanceof PartidoJugReq) {
+        if (partidoReq.getTipo().equals("jugadores")) {
             PartidoJugadores pj = new PartidoJugadores();
             pj.setFecha(partidoReq.getFecha());
             pj.setDia(partidoReq.getDia());
@@ -59,10 +48,10 @@ public interface PartidoMapper {
             pj.setFormato(partidoReq.getFormato());
             pj.setCancha(partidoReq.getCancha());
             pj.setBarrio(partidoReq.getBarrio());
-            pj.setJugadoresFaltantes(((PartidoJugReq) partidoReq).getJugadoresFaltantes());
-            pj.setPosicionesFaltantes(((PartidoJugReq) partidoReq).getPosicionesFaltantes());
+            pj.setJugadoresFaltantes(partidoReq.getJugadoresFaltantes());
+            pj.setPosicionesFaltantes(partidoReq.getPosicionesFaltantes());
             return pj;
-        } else if (partidoReq instanceof PartidoEquiReq) {
+        } else if (partidoReq.getTipo().equals("equipo")) {
             PartidoEquipo pe = new PartidoEquipo();
             pe.setFecha(partidoReq.getFecha());
             pe.setDia(partidoReq.getDia());
@@ -71,7 +60,6 @@ public interface PartidoMapper {
             pe.setFormato(partidoReq.getFormato());
             pe.setCancha(partidoReq.getCancha());
             pe.setBarrio(partidoReq.getBarrio());
-            //TODO representante
             return pe;
         } else {
             throw new IllegalArgumentException("Tipo de partido desconocido");
