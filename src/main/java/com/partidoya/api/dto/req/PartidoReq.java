@@ -1,24 +1,14 @@
 package com.partidoya.api.dto.req;
 
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.partidoya.api.model.Cancha;
 import lombok.Data;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 @Data
-@JsonTypeInfo(
-        use = JsonTypeInfo.Id.NAME,
-        include = JsonTypeInfo.As.PROPERTY,
-        property = "tipo"
-)
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = PartidoJugReq.class, name = "jugadores"),
-        @JsonSubTypes.Type(value = PartidoEquiReq.class, name = "equipo")
-})
-public abstract class PartidoReq {
+public class PartidoReq {
     private String tipo;
     private LocalDate fecha;
     private String dia;
@@ -27,4 +17,6 @@ public abstract class PartidoReq {
     private String formato;
     private Cancha cancha;
     private String barrio;
+    private Integer jugadoresFaltantes;
+    private List<String> posicionesFaltantes;
 }
