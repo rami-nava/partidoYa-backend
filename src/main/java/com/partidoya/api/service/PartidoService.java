@@ -46,7 +46,8 @@ public class PartidoService {
     }
 
     public List<PartidoRes> getPartidosEqui(Usuario user) {
-        List<PartidoEquipo> partidos = partidoRepo.findPartidosEquipo(LocalDate.now(), LocalTime.now(),user.getId()).stream.filter(pe -> pe.getDescartes().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
+        List<PartidoEquipo> partidos = partidoRepo.findPartidosEquipo(LocalDate.now(), LocalTime.now(),user.getId())
+                .stream().filter(pe -> pe.getDescartes().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
                 .collect(Collectors.toList());
 
         return partidos.stream().map(partidoMapper::toRes).toList();
@@ -63,26 +64,6 @@ public class PartidoService {
 
         return partidos.stream().map(partidoMapper::toRes).toList();
     }
-
-    public List<PartidoRes> getUserPlayerMatches(Usuario user){
-        List<PartidoJugadores> partidos = partidoRepo.findAll().stream()
-                .filter(p -> p instanceof PartidoJugadores)
-                .map(p -> (PartidoJugadores) p)
-                .filter(pj -> pj.getJugadores().stream().anyMatch(j -> j.getUsuario().getId().equals(user.getId())))
-                .collect(Collectors.toList());
-
-        return partidos.stream().map(partidoMapper::toRes).toList();
-    }
-    public List<PartidoRes> getUserTeamMatchesr(Usuario user){
-        List<PartidoEquipo> partidos = partidoRepo.findAll().stream()
-                .filter(p -> p instanceof PartidoEquipo)
-                .map(p -> (PartidoEquipo) p)
-                .filter(pe -> pe.getRepresentante() != null && pe.getRepresentante().getId().equals(user.getId()))
-                .collect(Collectors.toList());
-
-        return partidos.stream().map(partidoMapper::toRes).toList();
-    }
-
 
     public void newPlayer(String posicion, Usuario user, Integer partidoId){
         PartidoJugadores partido = (PartidoJugadores) partidoRepo.findById(partidoId).
