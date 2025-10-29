@@ -14,5 +14,5 @@ public class UserProfileRes {
     private String playStyle;
     private String preferedPosition;
     private String description;
-
+    private Integer reputacion;
 }

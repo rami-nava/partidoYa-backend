@@ -4,6 +4,7 @@ import com.partidoya.api.dto.req.PartidoReq;
 import com.partidoya.api.dto.res.PartidoRes;
 import com.partidoya.api.mapper.PartidoMapper;
 import com.partidoya.api.model.*;
+import com.partidoya.api.repository.CancelacionRepo;
 import com.partidoya.api.repository.DescarteRepo;
 import com.partidoya.api.repository.ParticipacionRepo;
 import com.partidoya.api.repository.PartidoRepo;
@@ -28,6 +29,7 @@ public class PartidoService {
     private final PartidoMapper partidoMapper;
     private final ParticipacionRepo participacionRepo;
     private final DescarteRepo descarteRepo;
+    private final CancelacionRepo cancelacionRepo;
 
     public PartidoRes create(PartidoReq partidoReq, Usuario user) {
         Partido partido = partidoMapper.toEntity(partidoReq);
@@ -142,6 +144,12 @@ public class PartidoService {
 
         }else if(partido instanceof PartidoEquipo){
             ((PartidoEquipo) partido).setRepresentante(null);
+
+            Cancelacion cancelacion = new Cancelacion();
+            cancelacion.setUsuario(user);
+            cancelacion.setPartido(partido);
+
+            cancelacionRepo.save(cancelacion);
             partidoRepo.save(partido);
         }
 

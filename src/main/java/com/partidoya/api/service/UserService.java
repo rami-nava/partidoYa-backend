@@ -43,6 +43,17 @@ public class UserService {
     }
 
     @Transactional
+    public UserProfileRes getProfile(Long id) {
+        Usuario user = userRepo.findById(id)
+                .orElseThrow(() -> new UsernameNotFoundException("Couldnt get user profile"));
+
+        UserProfileRes res = userMapper.toUserProfileRes(user);
+        res.setReputacion(this.calcularReputacion(user));
+
+        return res;
+    }
+
+    @Transactional
     public Usuario crearUsuarioCliente(RegisterReq req) {
         Usuario usuario = Usuario.builder()
                 .email(req.email())
@@ -51,4 +62,18 @@ public class UserService {
         return userRepo.save(usuario);
     }
 
+    public Integer calcularReputacion(Usuario usuario) {
+        Integer totalJugados = usuario.getParticipaciones().size() + usuario.getPartidosEquipo().size();
+        Integer totalCancelados = usuario.getCancelaciones().size();
+
+        Integer reputacion = 0;
+
+        if (totalJugados + totalCancelados == 0) {
+            reputacion = 100; // Jugador nuevo
+        } else {
+            reputacion = (int) (100.0 * totalJugados / (totalJugados + totalCancelados));
+        }
+
+        return reputacion;
+    }
 }

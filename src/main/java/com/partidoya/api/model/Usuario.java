@@ -31,6 +31,10 @@ public class Usuario implements UserDetails {
     private List<Participacion> participaciones;
     @OneToMany(mappedBy = "usuario")
     private List<Descarte> descartes;
+    @OneToMany(mappedBy = "usuario")
+    private List<Cancelacion> cancelaciones;
+    @OneToMany(mappedBy = "representante")
+    private List<PartidoEquipo> partidosEquipo;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -40,6 +44,14 @@ public class Usuario implements UserDetails {
     @Override
     public String getPassword() {
         return this.password;
+    }
+
+    public List<Cancelacion> getCancelaciones() {
+        return this.cancelaciones;
+    }
+
+    public List<PartidoEquipo> getPartidosEquipo() {
+        return this.partidosEquipo;
     }
 
     @Override

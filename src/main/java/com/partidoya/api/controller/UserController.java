@@ -32,7 +32,7 @@ public class UserController {
     public ResponseEntity<UserProfileRes> get() {
 
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        UserProfileRes res = userMapper.toUserProfileRes(user);
+        UserProfileRes res = userService.getProfile(user.getId());
         return ResponseEntity.ok(res);
     }
 
