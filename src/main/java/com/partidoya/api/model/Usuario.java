@@ -35,6 +35,8 @@ public class Usuario implements UserDetails {
     private List<Cancelacion> cancelaciones;
     @OneToMany(mappedBy = "representante")
     private List<PartidoEquipo> partidosEquipo;
+    @OneToMany(mappedBy = "organizador")
+    private List<Partido> partidosCreados;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -50,8 +52,8 @@ public class Usuario implements UserDetails {
         return this.cancelaciones;
     }
 
-    public List<PartidoEquipo> getPartidosEquipo() {
-        return this.partidosEquipo;
+    public Integer getPartidosTotalJugados() {
+        return this.participaciones.size() + this.partidosEquipo.size() + this.partidosCreados.size();
     }
 
     @Override
