@@ -27,12 +27,11 @@ public class Usuario implements UserDetails {
     private String playStyle;
     private String preferedPosition;
     private String description;
+    private Integer cancelaciones;
     @OneToMany(mappedBy = "usuario")
     private List<Participacion> participaciones;
     @OneToMany(mappedBy = "usuario")
     private List<Descarte> descartes;
-    @OneToMany(mappedBy = "usuario")
-    private List<Cancelacion> cancelaciones;
     @OneToMany(mappedBy = "representante")
     private List<PartidoEquipo> partidosEquipo;
     @OneToMany(mappedBy = "organizador")
@@ -48,8 +47,15 @@ public class Usuario implements UserDetails {
         return this.password;
     }
 
-    public List<Cancelacion> getCancelaciones() {
-        return this.cancelaciones;
+    public Integer getCancelaciones() {
+        return (this.cancelaciones != null) ? this.cancelaciones : 0;
+    }
+
+    public void incrementarCancelaciones() {
+        if (this.cancelaciones == null) {
+            this.cancelaciones = 0;
+        }
+        this.cancelaciones++;
     }
 
     public Integer getPartidosTotalJugados() {

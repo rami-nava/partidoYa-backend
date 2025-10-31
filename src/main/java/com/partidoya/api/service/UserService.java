@@ -50,7 +50,7 @@ public class UserService {
         UserProfileRes res = userMapper.toUserProfileRes(user);
         res.setReputation(this.calcularReputacion(user));
         res.setPlayedMatches(user.getPartidosTotalJugados());
-        res.setCanceledMatches(user.getCancelaciones().size());
+        res.setCanceledMatches(user.getCancelaciones());
 
         return res;
     }
@@ -66,7 +66,7 @@ public class UserService {
 
     public Integer calcularReputacion(Usuario usuario) {
         Integer totalJugados = usuario.getPartidosTotalJugados();
-        Integer totalCancelados = usuario.getCancelaciones().size();
+        Integer totalCancelados = usuario.getCancelaciones();
 
         Integer reputacion = 0;
 

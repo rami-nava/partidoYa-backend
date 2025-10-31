@@ -4,10 +4,10 @@ import com.partidoya.api.dto.req.PartidoReq;
 import com.partidoya.api.dto.res.PartidoRes;
 import com.partidoya.api.mapper.PartidoMapper;
 import com.partidoya.api.model.*;
-import com.partidoya.api.repository.CancelacionRepo;
 import com.partidoya.api.repository.DescarteRepo;
 import com.partidoya.api.repository.ParticipacionRepo;
 import com.partidoya.api.repository.PartidoRepo;
+import com.partidoya.api.repository.UserRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -29,7 +29,7 @@ public class PartidoService {
     private final PartidoMapper partidoMapper;
     private final ParticipacionRepo participacionRepo;
     private final DescarteRepo descarteRepo;
-    private final CancelacionRepo cancelacionRepo;
+    private final UserRepo userRepo;
 
     public PartidoRes create(PartidoReq partidoReq, Usuario user) {
         Partido partido = partidoMapper.toEntity(partidoReq);
@@ -144,20 +144,26 @@ public class PartidoService {
 
         }else if(partido instanceof PartidoEquipo){
             ((PartidoEquipo) partido).setRepresentante(null);
-
-            Cancelacion cancelacion = new Cancelacion();
-            cancelacion.setUsuario(user);
-            cancelacion.setPartido(partido);
-
-            cancelacionRepo.save(cancelacion);
             partidoRepo.save(partido);
         }
+
+        user.incrementarCancelaciones();
+        userRepo.save(user);
 
     }
 
     public void suspendMatch(Usuario user, Integer idPartido){
         Partido partido = partidoRepo.findById(idPartido).
                 orElseThrow(() -> new IllegalArgumentException("Match with id: " + idPartido + " not found"));
+    
+        boolean esPartidoEquipoYTieneRepresentante = partido instanceof PartidoEquipo && ((PartidoEquipo) partido).getRepresentante() != null;
+        boolean esPartidoJugadoresYTieneJugadores  = partido instanceof PartidoJugadores && ((PartidoJugadores) partido).getJugadores().size() > 0;
+
+        // Se creará una cancelación si el partido tiene representante o jugador asociado
+        if (esPartidoEquipoYTieneRepresentante || esPartidoJugadoresYTieneJugadores) {
+            user.incrementarCancelaciones();
+            userRepo.save(user);
+        }
 
         if(partido instanceof PartidoJugadores)
             participacionRepo.deleteAll(((PartidoJugadores) partido).getJugadores());
