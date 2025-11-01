@@ -51,9 +51,14 @@ public class UserService {
 
     @Transactional
     public Usuario crearUsuarioCliente(RegisterReq req) {
+        String encodedPassword = null;
+
+        if (req.password() != null && !req.password().isBlank()) {
+            encodedPassword = passwordEncoder.encode(req.password());
+        }
         Usuario usuario = Usuario.builder()
                 .email(req.email())
-                .password(passwordEncoder.encode(req.password()))
+                .password(encodedPassword)
                 .build();
         return userRepo.save(usuario);
     }

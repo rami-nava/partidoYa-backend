@@ -1,6 +1,6 @@
 package com.partidoya.api.security.controller;
 
-
+import com.partidoya.api.dto.req.GoogleLoginReq;
 import com.partidoya.api.security.dto.AuthReq;
 import com.partidoya.api.security.dto.AuthRes;
 import com.partidoya.api.security.dto.RegisterReq;
@@ -29,5 +29,10 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<AuthRes> register(@RequestBody @Valid RegisterReq registerReq) {
         return ResponseEntity.ok(authService.register(registerReq));
+    }
+
+    @PostMapping("/google_login")
+    public ResponseEntity<AuthRes> googleLogin(@RequestBody @Valid GoogleLoginReq googleLoginReq) {
+        return ResponseEntity.ok(authService.googleAuthentication(googleLoginReq));
     }
 }

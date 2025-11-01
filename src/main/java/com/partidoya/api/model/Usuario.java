@@ -20,6 +20,7 @@ public class Usuario implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String email;
+    @Column(nullable = true)
     private String password;
     private String name;
     private String surname;
