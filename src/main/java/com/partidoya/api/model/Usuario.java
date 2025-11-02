@@ -52,11 +52,18 @@ public class Usuario implements UserDetails {
     }
 
     public String getPlayStyleOption() {
-        return this.playStyle.getDisplayName();
+        if (this.playStyle != null)
+            return this.playStyle.getDisplayName();
+        else
+            return "Play style not set";
     }
 
     public String getPreferedPositionOption() {
-        return this.preferedPosition.getDisplayName();
+
+        if (this.preferedPosition != null)
+            return this.preferedPosition.getDisplayName();
+        else
+            return "Play style not set";
     }
 
     @Override
