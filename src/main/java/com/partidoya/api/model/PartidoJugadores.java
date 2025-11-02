@@ -14,4 +14,8 @@ public class PartidoJugadores extends Partido{
     private List<String> posicionesFaltantes;
     @OneToMany(mappedBy = "partido", cascade = CascadeType.ALL)
     private List<Participacion> jugadores;
+
+    protected Boolean estaCompleto() {
+        return this.jugadoresFaltantes == 0;
+    }
 }

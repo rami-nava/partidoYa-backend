@@ -18,6 +18,7 @@ public class PartidoRes {
     private String formato;
     private Cancha cancha;
     private String barrio;
+    private Boolean puedeCancelar;
     private Boolean hayRepresentante;
     private Integer jugadoresFaltantes;
     private List<String> posicionesFaltantes;

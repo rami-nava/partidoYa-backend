@@ -15,6 +15,7 @@ public class UserProfileRes {
     private String preferedPosition;
     private String description;
     private Integer reputation;
+    private Integer toPlayMatches;
     private Integer playedMatches;
     private Integer canceledMatches;
 }

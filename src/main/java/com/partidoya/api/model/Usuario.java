@@ -59,7 +59,23 @@ public class Usuario implements UserDetails {
     }
 
     public Integer getPartidosTotalJugados() {
-        return this.participaciones.size() + this.partidosEquipo.size() + this.partidosCreados.size();
+        Integer participacionesJugadas = this.participaciones.stream().filter(p -> p.getPartido().estaJugado()).toList().size();
+
+        Integer partidosEquipoJugados = this.partidosEquipo.stream().filter(p -> p.estaJugado()).toList().size();
+
+        Integer partidosCreadosJugados = this.partidosCreados.stream().filter(p -> p.estaJugado()).toList().size();
+
+        return participacionesJugadas + partidosEquipoJugados + partidosCreadosJugados;
+    }
+
+    public Integer getPartidosTotalPorJugar() {
+        Integer participacionesPorJugar = this.participaciones.stream().filter(p -> !p.getPartido().estaJugado()).toList().size();
+
+        Integer partidosEquipoPorJugar = this.partidosEquipo.stream().filter(p -> !p.estaJugado()).toList().size();
+
+        Integer partidosCreadosPorJugar = this.partidosCreados.stream().filter(p -> !p.estaJugado()).toList().size();
+
+        return participacionesPorJugar + partidosEquipoPorJugar + partidosCreadosPorJugar;
     }
 
     @Override

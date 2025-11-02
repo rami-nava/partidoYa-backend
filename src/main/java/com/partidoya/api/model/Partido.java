@@ -5,7 +5,9 @@ import lombok.Data;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.time.temporal.ChronoUnit;
 
 
 @Data
@@ -13,6 +15,8 @@ import java.util.List;
 @DiscriminatorColumn(name="tipo_partido")
 @Entity
 public abstract class Partido {
+    public static final Integer HORAS_MINIMA_CANCELACION = 2;
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Integer id;
@@ -30,4 +34,20 @@ public abstract class Partido {
     private Usuario organizador;
     @OneToMany(mappedBy = "partido", cascade = CascadeType.ALL)
     private List<Descarte> descartes;
+
+    protected abstract Boolean estaCompleto();
+
+    public Boolean estaJugado() {
+        return this.getFechaHorario().isBefore(LocalDateTime.now()) && this.estaCompleto();
+    }
+
+    private LocalDateTime getFechaHorario() {
+        return LocalDateTime.of(this.fecha, this.horario);
+    }
+
+    public Boolean puedeCancelar() {
+        long horasHastaPartido = ChronoUnit.HOURS.between(LocalDateTime.now(), this.getFechaHorario());
+
+        return this.getFechaHorario().isAfter(LocalDateTime.now()) && horasHastaPartido >= HORAS_MINIMA_CANCELACION;
+    }
 }

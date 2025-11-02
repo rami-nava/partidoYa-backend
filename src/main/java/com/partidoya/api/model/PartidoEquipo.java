@@ -15,4 +15,8 @@ public class PartidoEquipo extends Partido{
     @ManyToOne
     @JoinColumn(name="representante_id")
     private Usuario representante;
+
+    protected Boolean estaCompleto() {
+        return this.representante != null;
+    }
 }

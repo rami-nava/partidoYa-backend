@@ -21,6 +21,7 @@ public interface PartidoMapper {
             pr.setFormato(partido.getFormato());
             pr.setCancha(partido.getCancha());
             pr.setBarrio(partido.getBarrio());
+            pr.setPuedeCancelar(partido.puedeCancelar());
 
             if (partido instanceof PartidoJugadores) {
                 pr.setTipo("jugadores");
