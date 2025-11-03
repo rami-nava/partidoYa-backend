@@ -51,6 +51,7 @@ public interface PartidoMapper {
             pj.setBarrio(partidoReq.getBarrio());
             pj.setJugadoresFaltantes(partidoReq.getJugadoresFaltantes());
             pj.setPosicionesFaltantes(partidoReq.getPosicionesFaltantes());
+            pj.setReputacionMinima(partidoReq.getReputacionMinima());
             return pj;
         } else if (partidoReq.getTipo().equals("equipo")) {
             PartidoEquipo pe = new PartidoEquipo();
@@ -61,6 +62,7 @@ public interface PartidoMapper {
             pe.setFormato(partidoReq.getFormato());
             pe.setCancha(partidoReq.getCancha());
             pe.setBarrio(partidoReq.getBarrio());
+            pe.setReputacionMinima(partidoReq.getReputacionMinima());
             return pe;
         } else {
             throw new IllegalArgumentException("Tipo de partido desconocido");

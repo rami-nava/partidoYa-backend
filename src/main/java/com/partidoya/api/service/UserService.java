@@ -48,7 +48,7 @@ public class UserService {
                 .orElseThrow(() -> new UsernameNotFoundException("Couldnt get user profile"));
 
         UserProfileRes res = userMapper.toUserProfileRes(user);
-        res.setReputation(this.calcularReputacion(user));
+        res.setReputation(user.calcularReputacion());
         res.setToPlayMatches(user.getPartidosTotalPorJugar());
         res.setPlayedMatches(user.getPartidosTotalJugados());
         res.setCanceledMatches(user.getCancelaciones());
@@ -65,18 +65,4 @@ public class UserService {
         return userRepo.save(usuario);
     }
 
-    public Integer calcularReputacion(Usuario usuario) {
-        Integer totalJugados = usuario.getPartidosTotalJugados();
-        Integer totalCancelados = usuario.getCancelaciones();
-
-        Integer reputacion = 0;
-
-        if (totalJugados + totalCancelados == 0) {
-            reputacion = 100; // Jugador nuevo
-        } else {
-            reputacion = (int) (100.0 * totalJugados / (totalJugados + totalCancelados));
-        }
-
-        return reputacion;
-    }
 }

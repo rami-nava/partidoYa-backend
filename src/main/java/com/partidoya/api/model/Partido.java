@@ -29,6 +29,7 @@ public abstract class Partido {
     @JoinColumn(name="cancha_id")
     private Cancha cancha;
     private String barrio;
+    private Integer reputacionMinima;
     @ManyToOne
     @JoinColumn(name="organizador_id")
     private Usuario organizador;
@@ -49,5 +50,9 @@ public abstract class Partido {
         long horasHastaPartido = ChronoUnit.HOURS.between(LocalDateTime.now(), this.getFechaHorario());
 
         return this.getFechaHorario().isAfter(LocalDateTime.now()) && horasHastaPartido >= HORAS_MINIMA_CANCELACION;
+    }
+
+    public Integer getReputacionMinima() {
+        return (this.reputacionMinima != null) ? this.reputacionMinima : 0;
     }
 }

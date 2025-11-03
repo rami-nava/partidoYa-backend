@@ -102,4 +102,19 @@ public class Usuario implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
+
+    public Integer calcularReputacion() {
+        Integer totalJugados = this.getPartidosTotalJugados();
+        Integer totalCancelados = this.getCancelaciones();
+
+        Integer reputacion = 0;
+
+        if (totalJugados + totalCancelados == 0) {
+            reputacion = 100; // Jugador nuevo
+        } else {
+            reputacion = (int) (100.0 * totalJugados / (totalJugados + totalCancelados));
+        }
+
+        return reputacion;
+    }
 }

@@ -11,7 +11,8 @@ import com.partidoya.api.repository.UserRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -38,18 +39,29 @@ public class PartidoService {
         return partidoMapper.toRes(partido);
     }
 
-    public List<PartidoRes> getPartidosJug(Usuario user) {
+    public List<PartidoRes> getPartidosJug(Long id) {
+        Usuario user = userRepo.findById(id)
+                .orElseThrow(() -> new UsernameNotFoundException("Couldnt get user profile"));
+        Integer reputacionUsuario = user.calcularReputacion();
+
         List<PartidoJugadores> partidos = partidoRepo.findPartidosJugadores(LocalDate.now(), LocalTime.now(),user.getId()).stream()
                 .filter(pj -> pj.getJugadoresFaltantes() > 0 && pj.getJugadores().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
                 .filter(pj -> pj.getDescartes().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
+                .filter(pj -> pj.getReputacionMinima() <= reputacionUsuario)
                 .collect(Collectors.toList());
 
         return partidos.stream().map(partidoMapper::toRes).toList();
     }
 
-    public List<PartidoRes> getPartidosEqui(Usuario user) {
+    @Transactional
+    public List<PartidoRes> getPartidosEqui(Long id) {
+        Usuario user = userRepo.findById(id)
+                .orElseThrow(() -> new UsernameNotFoundException("Couldnt get user profile"));
+        Integer reputacionUsuario = user.calcularReputacion();
+
         List<PartidoEquipo> partidos = partidoRepo.findPartidosEquipo(LocalDate.now(), LocalTime.now(),user.getId())
                 .stream().filter(pe -> pe.getDescartes().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
+                .filter(pe -> pe.getReputacionMinima() <= reputacionUsuario)
                 .collect(Collectors.toList());
 
         return partidos.stream().map(partidoMapper::toRes).toList();

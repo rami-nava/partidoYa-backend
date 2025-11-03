@@ -22,4 +22,5 @@ public class PartidoRes {
     private Boolean hayRepresentante;
     private Integer jugadoresFaltantes;
     private List<String> posicionesFaltantes;
+    private Integer reputacionMinima;
 }

@@ -27,13 +27,13 @@ public class PartidosController {
     @GetMapping("/jugadores")
     public ResponseEntity<List<PartidoRes>> findAllJug() {
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        return ResponseEntity.ok(partidoService.getPartidosJug(user));
+        return ResponseEntity.ok(partidoService.getPartidosJug(user.getId()));
     }
 
     @GetMapping("/equipo")
     public ResponseEntity<List<PartidoRes>> findAllEqui() {
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        return ResponseEntity.ok(partidoService.getPartidosEqui(user));
+        return ResponseEntity.ok(partidoService.getPartidosEqui(user.getId()));
     }
 
 

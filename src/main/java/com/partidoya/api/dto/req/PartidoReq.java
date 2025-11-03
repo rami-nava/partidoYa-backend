@@ -19,4 +19,5 @@ public class PartidoReq {
     private String barrio;
     private Integer jugadoresFaltantes;
     private List<String> posicionesFaltantes;
+    private Integer reputacionMinima;
 }
