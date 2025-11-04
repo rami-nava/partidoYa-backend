@@ -49,7 +49,11 @@ public abstract class Partido {
     public Boolean puedeCancelar() {
         long horasHastaPartido = ChronoUnit.HOURS.between(LocalDateTime.now(), this.getFechaHorario());
 
-        return this.getFechaHorario().isAfter(LocalDateTime.now()) && horasHastaPartido >= HORAS_MINIMA_CANCELACION;
+        return this.enHorario() && horasHastaPartido >= HORAS_MINIMA_CANCELACION;
+    }
+
+    public Boolean enHorario() {
+        return this.getFechaHorario().isAfter(LocalDateTime.now());
     }
 
     public Integer getReputacionMinima() {
