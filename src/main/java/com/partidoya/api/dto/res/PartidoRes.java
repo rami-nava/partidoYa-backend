@@ -1,6 +1,7 @@
 package com.partidoya.api.dto.res;
 
 import com.partidoya.api.model.Cancha;
+import com.partidoya.api.model.Usuario;
 import lombok.Data;
 
 import java.time.LocalDate;
@@ -23,4 +24,5 @@ public class PartidoRes {
     private Integer jugadoresFaltantes;
     private List<String> posicionesFaltantes;
     private Integer reputacionMinima;
+    private List<DetalleJugadorRes> detalleJugadores;
 }

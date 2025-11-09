@@ -28,4 +28,7 @@ public class UserProfileReq {
 
     @Schema(example = "Casi llego a las inferiores de velez")
     private String description;
+
+    @Schema(example = "11-1234-5678")
+    private String celular;
 }

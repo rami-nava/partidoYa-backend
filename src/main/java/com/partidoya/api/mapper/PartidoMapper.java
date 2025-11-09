@@ -2,10 +2,13 @@ package com.partidoya.api.mapper;
 
 import com.partidoya.api.dto.req.PartidoReq;
 import com.partidoya.api.dto.res.PartidoRes;
+import com.partidoya.api.dto.res.DetalleJugadorRes;
 import com.partidoya.api.model.Partido;
 import com.partidoya.api.model.PartidoEquipo;
 import com.partidoya.api.model.PartidoJugadores;
 import org.mapstruct.Mapper;
+import java.util.ArrayList;
+import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface PartidoMapper {
@@ -28,10 +31,22 @@ public interface PartidoMapper {
                 pr.setTipo("jugadores");
                 pr.setJugadoresFaltantes(((PartidoJugadores) partido).getJugadoresFaltantes());
                 pr.setPosicionesFaltantes(((PartidoJugadores) partido).getPosicionesFaltantes());
-
+                if (((PartidoJugadores) partido).getJugadores() != null) {
+                    List<DetalleJugadorRes> detalleJugadores = new ArrayList<>();
+                    ((PartidoJugadores) partido).getJugadores().forEach(participacion -> {
+                        detalleJugadores.add(new DetalleJugadorRes(participacion.getUsuario()));
+                    });
+                    pr.setDetalleJugadores(detalleJugadores);
+                }
             } else if (partido instanceof PartidoEquipo) {
                 pr.setTipo("equipo");
                 pr.setHayRepresentante(((PartidoEquipo) partido).getRepresentante() != null);
+                if (((PartidoEquipo) partido).getRepresentante() != null) {
+                    List<DetalleJugadorRes> detalleJugadores = new ArrayList<>();
+                    DetalleJugadorRes representante = new DetalleJugadorRes(((PartidoEquipo) partido).getRepresentante());
+                    detalleJugadores.add(representante);
+                    pr.setDetalleJugadores(detalleJugadores);
+                }
             } else {
                 throw new IllegalArgumentException("Tipo de partido desconocido");
             }

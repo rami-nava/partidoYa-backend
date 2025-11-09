@@ -18,4 +18,5 @@ public class UserProfileRes {
     private Integer toPlayMatches;
     private Integer playedMatches;
     private Integer canceledMatches;
+    private String celular;
 }

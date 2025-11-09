@@ -28,6 +28,7 @@ public class Usuario implements UserDetails {
     private String preferedPosition;
     private String description;
     private Integer cancelaciones;
+    private String celular;
     @OneToMany(mappedBy = "usuario")
     private List<Participacion> participaciones;
     @OneToMany(mappedBy = "usuario")
