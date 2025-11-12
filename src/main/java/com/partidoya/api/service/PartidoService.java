@@ -76,7 +76,7 @@ public class PartidoService {
     public List<PartidoRes> getUserMatchesAsOrganizer(Usuario user){
         List<Partido> partidos =  partidoRepo.findMisPartidosComoOrganizador(LocalDate.now(), LocalTime.now(),user.getId());
 
-        return partidos.stream().map(partidoMapper::toRes).toList();
+        return partidos.stream().map(partidoMapper::toResAsOrganizer).toList();
     }
 
     public void newPlayer(String posicion, Usuario user, Integer partidoId){

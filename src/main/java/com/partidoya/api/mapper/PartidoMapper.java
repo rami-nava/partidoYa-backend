@@ -31,6 +31,34 @@ public interface PartidoMapper {
                 pr.setTipo("jugadores");
                 pr.setJugadoresFaltantes(((PartidoJugadores) partido).getJugadoresFaltantes());
                 pr.setPosicionesFaltantes(((PartidoJugadores) partido).getPosicionesFaltantes());
+            } else if (partido instanceof PartidoEquipo) {
+                pr.setTipo("equipo");
+                pr.setHayRepresentante(((PartidoEquipo) partido).getRepresentante() != null);
+            } else {
+                throw new IllegalArgumentException("Tipo de partido desconocido");
+            }
+
+            return pr;
+    }
+
+    default PartidoRes toResAsOrganizer(Partido partido) {
+            PartidoRes pr = new PartidoRes();
+
+            pr.setId(partido.getId());
+            pr.setFecha(partido.getFecha());
+            pr.setDia(partido.getDia());
+            pr.setHorario(partido.getHorario());
+            pr.setDuracion(partido.getDuracion());
+            pr.setFormato(partido.getFormato());
+            pr.setCancha(partido.getCancha());
+            pr.setBarrio(partido.getBarrio());
+            pr.setPuedeCancelar(partido.puedeCancelar());
+            pr.setReputacionMinima(partido.getReputacionMinima());
+
+            if (partido instanceof PartidoJugadores) {
+                pr.setTipo("jugadores");
+                pr.setJugadoresFaltantes(((PartidoJugadores) partido).getJugadoresFaltantes());
+                pr.setPosicionesFaltantes(((PartidoJugadores) partido).getPosicionesFaltantes());
                 if (((PartidoJugadores) partido).getJugadores() != null) {
                     List<DetalleJugadorRes> detalleJugadores = new ArrayList<>();
                     ((PartidoJugadores) partido).getJugadores().forEach(participacion -> {
