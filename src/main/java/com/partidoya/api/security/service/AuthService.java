@@ -5,6 +5,7 @@ import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken.Payload;
 import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
 import com.partidoya.api.dto.req.GoogleLoginReq;
+import com.partidoya.api.dto.res.GoogleLoginRes;
 import com.partidoya.api.exception.UserAlreadyExistsException;
 import com.partidoya.api.model.Usuario;
 import com.partidoya.api.security.dto.AuthReq;
@@ -93,7 +94,7 @@ public class AuthService {
 
     }
 
-    public AuthRes googleAuthentication(GoogleLoginReq googleLoginReq) {
+    public GoogleLoginRes googleAuthentication(GoogleLoginReq googleLoginReq) {
 
         var payload = this.verify(googleLoginReq.googleToken());
         if (payload == null)
@@ -103,10 +104,11 @@ public class AuthService {
 
             Token token = new Token(jwtService.getAccessToken(userDetails));
             tokenService.save(token);
-            return new AuthRes(token.getToken());
+            return new GoogleLoginRes(token.getToken(), false);
         } catch (Exception e) {
             RegisterReq registerReq = new RegisterReq(payload.getEmail(), null);
-            return this.register(registerReq);
+            AuthRes registerRes = this.register(registerReq);
+            return new GoogleLoginRes(registerRes.token(), true);
         }
 
     }

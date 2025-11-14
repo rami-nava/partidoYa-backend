@@ -19,14 +19,14 @@ public class UserProfileReq {
     @Schema(example = "@johnDueCABJ")
     private String userIdentifier;
 
-    @Schema(example = "1")
-    private Long location;
+    @Schema(example = "Villa Soldati")
+    private String location;
 
     @Schema(example = "COMPETITIVO")
-    private PlayStyle playStyle;
+    private String playStyle;
 
     @Schema(example = "Enganche")
-    private Position preferedPosition;
+    private String preferedPosition;
 
     @Schema(example = "Casi llego a las inferiores de velez")
     private String description;

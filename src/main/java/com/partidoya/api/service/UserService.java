@@ -21,7 +21,7 @@ public class UserService {
     private final UserRepo userRepo;
     private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
-    private final BarrioRepo barrioRepo;
+    // private final BarrioRepo barrioRepo;
 
     public Usuario findUserByEmail(String email) {
         return userRepo.findByEmail(email)
@@ -35,11 +35,14 @@ public class UserService {
     public UserProfileRes updateUserProfile(Long id, UserProfileReq profile) {
         Usuario user = userRepo.findById(id)
                 .orElseThrow(() -> new UsernameNotFoundException("Couldnt get user profile"));
-        if (profile.getLocation() != null) {
-            Barrio barrio = barrioRepo.findById(profile.getLocation())
-                    .orElseThrow(() -> new IllegalArgumentException("Barrio not found"));
-            user.setLocation(barrio);
-        }
+        /*
+         * Cambios ciro merge
+         * if (profile.getLocation() != null) {
+         * Barrio barrio = barrioRepo.findById(profile.getLocation())
+         * .orElseThrow(() -> new IllegalArgumentException("Barrio not found"));
+         * user.setLocation(barrio);
+         * }
+         */
         userMapper.update(profile, user);
         userRepo.save(user);
 
