@@ -1,6 +1,8 @@
 package com.partidoya.api.dto.res;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.partidoya.api.model.PlayStyle;
+import com.partidoya.api.model.Position;
 
 import lombok.Data;
 

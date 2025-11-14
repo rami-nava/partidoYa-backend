@@ -7,6 +7,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 @Entity
 @Getter
@@ -19,13 +20,18 @@ public class Usuario implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String email;
+    @Column(nullable = true)
     private String password;
     private String name;
     private String surname;
     private String userIdentifier;
-    private String location;
-    private String playStyle;
-    private String preferedPosition;
+    @ManyToOne
+    @JoinColumn(name = "barrio_id")
+    private Barrio location;
+    @Enumerated(EnumType.STRING)
+    private PlayStyle playStyle;
+    @Enumerated(EnumType.STRING)
+    private Position preferedPosition;
     private String description;
     private Integer cancelaciones;
     private String celular;
@@ -82,6 +88,21 @@ public class Usuario implements UserDetails {
     @Override
     public String getUsername() {
         return this.email;
+    }
+
+    public String getPlayStyleOption() {
+        if (this.playStyle != null)
+            return this.playStyle.getDisplayName();
+        else
+            return "Play style not set";
+    }
+
+    public String getPreferedPositionOption() {
+
+        if (this.preferedPosition != null)
+            return this.preferedPosition.getDisplayName();
+        else
+            return "Play style not set";
     }
 
     @Override

@@ -1,0 +1,392 @@
+[
+   {
+      "nombre":"Flores",
+      "lat":-34.6282028,
+      "lon":-34.6282028
+   },
+   {
+      "nombre":"Caballito",
+      "lat":-34.6200773,
+      "lon":-34.6200773
+   },
+   {
+      "nombre":"Villa del Parque",
+      "lat":-34.6047975,
+      "lon":-34.6047975
+   },
+   {
+      "nombre":"Belgrano",
+      "lat":-34.5613076,
+      "lon":-34.5613076
+   },
+   {
+      "nombre":"Puerto Madero",
+      "lat":-34.6103764,
+      "lon":-34.6103764
+   },
+   {
+      "nombre":"Retiro",
+      "lat":-34.5916426,
+      "lon":-34.5916426
+   },
+   {
+      "nombre":"Palermo",
+      "lat":-34.5803362,
+      "lon":-34.5803362
+   },
+   {
+      "nombre":"Recoleta",
+      "lat":-34.587358,
+      "lon":-34.587358
+   },
+   {
+      "nombre":"La Boca",
+      "lat":-34.6335103,
+      "lon":-34.6335103
+   },
+   {
+      "nombre":"Constitución",
+      "lat":-34.624246,
+      "lon":-34.624246
+   },
+   {
+      "nombre":"Liniers",
+      "lat":-34.6420488,
+      "lon":-34.6420488
+   },
+   {
+      "nombre":"Núñez",
+      "lat":-34.5453484,
+      "lon":-34.5453484
+   },
+   {
+      "nombre":"San Nicolás",
+      "lat":-34.6044631,
+      "lon":-34.6044631
+   },
+   {
+      "nombre":"Monserrat",
+      "lat":-34.6115595,
+      "lon":-34.6115595
+   },
+   {
+      "nombre":"Villa Pueyrredón",
+      "lat":-34.5794479,
+      "lon":-34.5794479
+   },
+   {
+      "nombre":"Barrio Chino",
+      "lat":-34.5572334,
+      "lon":-34.5572334
+   },
+   {
+      "nombre":"Mataderos",
+      "lat":-34.6578631,
+      "lon":-34.6578631
+   },
+   {
+      "nombre":"Las Cañitas",
+      "lat":-34.5706184,
+      "lon":-34.5706184
+   },
+   {
+      "nombre":"Versalles",
+      "lat":-34.628928,
+      "lon":-34.628928
+   },
+   {
+      "nombre":"Villa 31",
+      "lat":-34.584339,
+      "lon":-34.584339
+   },
+   {
+      "nombre":"Barrio Savio",
+      "lat":-34.6853468,
+      "lon":-34.6853468
+   },
+   {
+      "nombre":"Villa Soldati",
+      "lat":-34.6662898,
+      "lon":-34.6662898
+   },
+   {
+      "nombre":"Villa Lugano",
+      "lat":-34.6741532,
+      "lon":-34.6741532
+   },
+   {
+      "nombre":"Villa Riachuelo",
+      "lat":-34.6912065,
+      "lon":-34.6912065
+   },
+   {
+      "nombre":"Microcentro",
+      "lat":-34.6016774,
+      "lon":-34.6016774
+   },
+   {
+      "nombre":"Barracas",
+      "lat":-34.6452854,
+      "lon":-34.6452854
+   },
+   {
+      "nombre":"Nueva Pompeya",
+      "lat":-34.6526296,
+      "lon":-34.6526296
+   },
+   {
+      "nombre":"Parque Chacabuco",
+      "lat":-34.638261,
+      "lon":-34.638261
+   },
+   {
+      "nombre":"Villa 1-11-14 Barrio Padre Ricciardelli",
+      "lat":-34.6495752,
+      "lon":-34.6495752
+   },
+   {
+      "nombre":"Almagro",
+      "lat":-34.6099883,
+      "lon":-34.6099883
+   },
+   {
+      "nombre":"Balvanera",
+      "lat":-34.6092155,
+      "lon":-34.6092155
+   },
+   {
+      "nombre":"Boedo",
+      "lat":-34.6302518,
+      "lon":-34.6302518
+   },
+   {
+      "nombre":"Chacarita",
+      "lat":-34.5880107,
+      "lon":-34.5880107
+   },
+   {
+      "nombre":"Coghlan",
+      "lat":-34.5599096,
+      "lon":-34.5599096
+   },
+   {
+      "nombre":"Colegiales",
+      "lat":-34.5745154,
+      "lon":-34.5745154
+   },
+   {
+      "nombre":"Floresta",
+      "lat":-34.6281055,
+      "lon":-34.6281055
+   },
+   {
+      "nombre":"Parque Avellaneda",
+      "lat":-34.6494803,
+      "lon":-34.6494803
+   },
+   {
+      "nombre":"Parque Chas",
+      "lat":-34.5855111,
+      "lon":-34.5855111
+   },
+   {
+      "nombre":"Parque Patricios",
+      "lat":-34.6374817,
+      "lon":-34.6374817
+   },
+   {
+      "nombre":"La Paternal",
+      "lat":-34.5977397,
+      "lon":-34.5977397
+   },
+   {
+      "nombre":"San Cristóbal",
+      "lat":-34.6240603,
+      "lon":-34.6240603
+   },
+   {
+      "nombre":"Villa Crespo",
+      "lat":-34.5983947,
+      "lon":-34.5983947
+   },
+   {
+      "nombre":"Villa Devoto",
+      "lat":-34.6009939,
+      "lon":-34.6009939
+   },
+   {
+      "nombre":"Villa General Mitre",
+      "lat":-34.6103098,
+      "lon":-34.6103098
+   },
+   {
+      "nombre":"Villa Luro",
+      "lat":-34.6370747,
+      "lon":-34.6370747
+   },
+   {
+      "nombre":"Villa Ortúzar",
+      "lat":-34.581302,
+      "lon":-34.581302
+   },
+   {
+      "nombre":"Villa Real",
+      "lat":-34.6189432,
+      "lon":-34.6189432
+   },
+   {
+      "nombre":"Villa Santa Rita",
+      "lat":-34.6160781,
+      "lon":-34.6160781
+   },
+   {
+      "nombre":"Vélez Sarsfield",
+      "lat":-34.6311961,
+      "lon":-34.6311961
+   },
+   {
+      "nombre":"Barrio Rivadavia I",
+      "lat":-34.6456982,
+      "lon":-34.6456982
+   },
+   {
+      "nombre":"Abasto",
+      "lat":-34.6037283,
+      "lon":-34.6037283
+   },
+   {
+      "nombre":"Bajo Flores",
+      "lat":-34.6498554,
+      "lon":-34.6498554
+   },
+   {
+      "nombre":"Once",
+      "lat":-34.6083636,
+      "lon":-34.6083636
+   },
+   {
+      "nombre":"Villa 21 -24 / Zavaleta",
+      "lat":-34.6547856,
+      "lon":-34.6547856
+   },
+   {
+      "nombre":"Parque Cornelio Saavedra",
+      "lat":-34.5648018,
+      "lon":-34.5648018
+   },
+   {
+      "nombre":"Barrio River",
+      "lat":-34.5492846,
+      "lon":-34.5492846
+   },
+   {
+      "nombre":"Saavedra",
+      "lat":-34.5525291,
+      "lon":-34.5525291
+   },
+   {
+      "nombre":"Monte Castro",
+      "lat":-34.6188385,
+      "lon":-34.6188385
+   },
+   {
+      "nombre":"Villa Urquiza",
+      "lat":-34.5732414,
+      "lon":-34.5732414
+   },
+   {
+      "nombre":"Bajo Belgrano",
+      "lat":-34.5538875,
+      "lon":-34.5538875
+   },
+   {
+      "nombre":"Barrio Albarellos",
+      "lat":-34.5762641,
+      "lon":-34.5762641
+   },
+   {
+      "nombre":"San Telmo",
+      "lat":-34.6214013,
+      "lon":-34.6214013
+   },
+   {
+      "nombre":"Palermo Soho",
+      "lat":-34.5870582,
+      "lon":-34.5870582
+   },
+   {
+      "nombre":"Barrio Parque",
+      "lat":-34.5778295,
+      "lon":-34.5778295
+   },
+   {
+      "nombre":"Belgrano R",
+      "lat":-34.5701872,
+      "lon":-34.5701872
+   },
+   {
+      "nombre":"La Isla",
+      "lat":-34.5852566,
+      "lon":-34.5852566
+   },
+   {
+      "nombre":"Barrio Norte",
+      "lat":-34.5927233,
+      "lon":-34.5927233
+   },
+   {
+      "nombre":"Palermo Norte",
+      "lat":-34.5810889,
+      "lon":-34.5810889
+   },
+   {
+      "nombre":"Palermo Botánico",
+      "lat":-34.5809388,
+      "lon":-34.5809388
+   },
+   {
+      "nombre":"Palermo Pacífico",
+      "lat":-34.5745697,
+      "lon":-34.5745697
+   },
+   {
+      "nombre":"Alto Palermo",
+      "lat":-34.5866184,
+      "lon":-34.5866184
+   },
+   {
+      "nombre":"La Containera",
+      "lat":-34.579199,
+      "lon":-34.579199
+   },
+   {
+      "nombre":"Barrio YPF",
+      "lat":-34.580845,
+      "lon":-34.580845
+   },
+   {
+      "nombre":"Isla Demarchi",
+      "lat":-34.6254347,
+      "lon":-34.6254347
+   },
+   {
+      "nombre":"Barrio Alvear",
+      "lat":-34.6434519,
+      "lon":-34.6434519
+   },
+   {
+      "nombre":"Palermo Hollywood",
+      "lat":-34.5816985,
+      "lon":-34.5816985
+   },
+   {
+      "nombre":"Naon",
+      "lat":-34.6563072,
+      "lon":-34.6563072
+   },
+   {
+      "nombre":"Los Perales",
+      "lat":-34.6680438,
+      "lon":-34.6680438
+   }
+]

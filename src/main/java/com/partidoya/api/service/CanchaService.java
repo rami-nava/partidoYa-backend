@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 public class CanchaService {
     private final CanchaRepo canchaRepo;
     private final CanchaMapper canchaMapper;
-    private final CanchaSpec  canchaSpec;
+    private final CanchaSpec canchaSpec;
 
     public CanchaRes create(CanchaReq cancha) {
         return canchaMapper.toRes(canchaRepo.save(canchaMapper.toEntity(cancha)));
