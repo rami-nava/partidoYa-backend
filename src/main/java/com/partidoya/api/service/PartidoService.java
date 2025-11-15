@@ -97,7 +97,7 @@ public class PartidoService {
 
         if(partido.getJugadoresFaltantes() == 0){
             for(String pos : partido.getPosicionesFaltantes()) {
-                partido.getJugadores().stream().filter(p -> p.getPosicion().equals("COMODÍN")).collect(Collectors.toList()).get(0).setPosicion(partido.getPosicionesFaltantes().get(0));
+                partido.getJugadores().stream().filter(p -> p.getPosicion().equals("COMODÍN")).collect(Collectors.toList()).get(0).setPosicion(pos);
             }
 
             partido.setPosicionesFaltantes(Collections.emptyList());
