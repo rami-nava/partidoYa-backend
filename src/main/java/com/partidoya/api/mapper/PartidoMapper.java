@@ -62,7 +62,7 @@ public interface PartidoMapper {
                 if (((PartidoJugadores) partido).getJugadores() != null) {
                     List<DetalleJugadorRes> detalleJugadores = new ArrayList<>();
                     ((PartidoJugadores) partido).getJugadores().forEach(participacion -> {
-                        detalleJugadores.add(new DetalleJugadorRes(participacion.getUsuario()));
+                        detalleJugadores.add(new DetalleJugadorRes(participacion.getUsuario(), participacion.getPosicion()));
                     });
                     pr.setDetalleJugadores(detalleJugadores);
                 }
@@ -71,7 +71,7 @@ public interface PartidoMapper {
                 pr.setHayRepresentante(((PartidoEquipo) partido).getRepresentante() != null);
                 if (((PartidoEquipo) partido).getRepresentante() != null) {
                     List<DetalleJugadorRes> detalleJugadores = new ArrayList<>();
-                    DetalleJugadorRes representante = new DetalleJugadorRes(((PartidoEquipo) partido).getRepresentante());
+                    DetalleJugadorRes representante = new DetalleJugadorRes(((PartidoEquipo) partido).getRepresentante(), "");
                     detalleJugadores.add(representante);
                     pr.setDetalleJugadores(detalleJugadores);
                 }

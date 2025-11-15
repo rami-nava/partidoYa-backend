@@ -13,12 +13,12 @@ public class DetalleJugadorRes {
     private String playStyle;
     private String preferedPosition;
 
-    public DetalleJugadorRes(Usuario usuario){
+    public DetalleJugadorRes(Usuario usuario, String posicion){
         this.name = usuario.getName();
         this.surname = usuario.getSurname();
         this.celular = usuario.getCelular();
         this.reputacion = usuario.calcularReputacion();
         this.playStyle = usuario.getPlayStyle();
-        this.preferedPosition = usuario.getPreferedPosition();
+        this.preferedPosition = posicion;
     }
 }
