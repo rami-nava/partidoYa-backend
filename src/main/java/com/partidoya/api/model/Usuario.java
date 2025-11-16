@@ -7,6 +7,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 @Entity
 @Getter
@@ -19,6 +20,7 @@ public class Usuario implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String email;
+    @Column(nullable = true)
     private String password;
     private String name;
     private String surname;
@@ -38,6 +40,16 @@ public class Usuario implements UserDetails {
     @OneToMany(mappedBy = "organizador")
     private List<Partido> partidosCreados;
 
+    /*
+     * Cambios ciro merge
+     * 
+     * @ManyToOne
+     * 
+     * @JoinColumn(name = "barrio_id")
+     * private Barrio location;
+     * private playstyle playstyle;
+     * private position preferedposition;
+     */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of();
@@ -60,7 +72,8 @@ public class Usuario implements UserDetails {
     }
 
     public Integer getPartidosTotalJugados() {
-        Integer participacionesJugadas = this.participaciones.stream().filter(p -> p.getPartido().estaJugado()).toList().size();
+        Integer participacionesJugadas = this.participaciones.stream().filter(p -> p.getPartido().estaJugado()).toList()
+                .size();
 
         Integer partidosEquipoJugados = this.partidosEquipo.stream().filter(p -> p.estaJugado()).toList().size();
 
@@ -70,11 +83,14 @@ public class Usuario implements UserDetails {
     }
 
     public Integer getPartidosTotalPorJugar() {
-        Integer participacionesPorJugar = this.participaciones.stream().filter(p -> !p.getPartido().estaJugado() && p.getPartido().enHorario()).toList().size();
+        Integer participacionesPorJugar = this.participaciones.stream()
+                .filter(p -> !p.getPartido().estaJugado() && p.getPartido().enHorario()).toList().size();
 
-        Integer partidosEquipoPorJugar = this.partidosEquipo.stream().filter(p -> !p.estaJugado() && p.enHorario()).toList().size();
+        Integer partidosEquipoPorJugar = this.partidosEquipo.stream().filter(p -> !p.estaJugado() && p.enHorario())
+                .toList().size();
 
-        Integer partidosCreadosPorJugar = this.partidosCreados.stream().filter(p -> !p.estaJugado() && p.enHorario()).toList().size();
+        Integer partidosCreadosPorJugar = this.partidosCreados.stream().filter(p -> !p.estaJugado() && p.enHorario())
+                .toList().size();
 
         return participacionesPorJugar + partidosEquipoPorJugar + partidosCreadosPorJugar;
     }
@@ -83,6 +99,23 @@ public class Usuario implements UserDetails {
     public String getUsername() {
         return this.email;
     }
+    /*
+     * Cambios ciro merge
+     * public String getPlayStyleOption() {
+     * if (this.playStyle != null)
+     * return this.playStyle.getDisplayName();
+     * else
+     * return "Play style not set";
+     * }
+     * 
+     * public String getPreferedPositionOption() {
+     * 
+     * if (this.preferedPosition != null)
+     * return this.preferedPosition.getDisplayName();
+     * else
+     * return "Play style not set";
+     * }
+     */
 
     @Override
     public boolean isAccountNonExpired() {

@@ -17,14 +17,13 @@ import org.springframework.stereotype.Service;
 public class CanchaService {
     private final CanchaRepo canchaRepo;
     private final CanchaMapper canchaMapper;
-    private final CanchaSpec  canchaSpec;
+    private final CanchaSpec canchaSpec;
 
     public CanchaRes create(CanchaReq cancha) {
         return canchaMapper.toRes(canchaRepo.save(canchaMapper.toEntity(cancha)));
     }
 
-    public List<CanchaRes> getCanchas(CanchaFiltro filtro) {
-        Specification<Cancha> spec = canchaSpec.findAllSpecification(filtro);
-        return canchaRepo.findAll(spec).stream().map(canchaMapper::toRes).toList();
+    public List<CanchaRes> getCanchas() {
+        return canchaRepo.findAllByOrderByBarrioAscNombreAsc().stream().map(canchaMapper::toRes).toList();
     }
 }

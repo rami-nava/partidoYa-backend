@@ -39,6 +39,7 @@ public class UserController {
     @PostMapping("/profile")
     public ResponseEntity<Map<String, String>> Update(@RequestBody UserProfileReq profile) {
 
+        System.out.println("Updating profile");
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
         System.out.println("Updating profile" + user.getUsername());

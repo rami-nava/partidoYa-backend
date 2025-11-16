@@ -2,6 +2,8 @@ package com.partidoya.api.dto.req;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.partidoya.api.model.PlayStyle;
+import com.partidoya.api.model.Position;
 
 import lombok.Data;
 

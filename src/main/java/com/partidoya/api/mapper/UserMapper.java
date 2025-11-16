@@ -1,6 +1,7 @@
 package com.partidoya.api.mapper;
 
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 import com.partidoya.api.dto.res.UserProfileRes;
 import com.partidoya.api.dto.req.UserProfileReq;
@@ -8,12 +9,20 @@ import com.partidoya.api.model.Usuario;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {
-
+    /*
+     * Cambios ciro merge
+     * 
+     * @Mapping(source = "playStyleOption", target = "playStyle")
+     * 
+     * @Mapping(source = "preferedPositionOption", target = "preferedPosition")
+     * 
+     * @Mapping(source = "location.nombre", target = "location")
+     */
     UserProfileRes toUserProfileRes(Usuario user);
     /*
      * {
      * 
-     * UserProfileRes profile = new UserProfileRes();
+     * UserProfileRes profie = new UserProfileRes();
      * 
      * profile.setName(user.getName());
      * profile.setSurname(user.getSurname());
@@ -31,7 +40,7 @@ public interface UserMapper {
             usuario.setSurname(userProfileReq.getSurname());
         if (userProfileReq.getUserIdentifier() != null)
             usuario.setUserIdentifier(userProfileReq.getUserIdentifier());
-        if (userProfileReq.getUserIdentifier() != null)
+        if (userProfileReq.getLocation() != null)
             usuario.setLocation(userProfileReq.getLocation());
         if (userProfileReq.getDescription() != null)
             usuario.setDescription(userProfileReq.getDescription());

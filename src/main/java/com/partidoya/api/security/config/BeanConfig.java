@@ -23,6 +23,9 @@ public class BeanConfig {
         return new String[] {
                 "/api/auth/login",
                 "/api/auth/register",
+                "/api/auth/google_login",
+                "/api/barrios",
+                "/api/barrios_aux",
                 "/api/auth/renew-token",
                 "/api/keepAlive",
                 "/v2/api-docs",
