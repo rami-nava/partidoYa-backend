@@ -23,8 +23,7 @@ public class CanchaService {
         return canchaMapper.toRes(canchaRepo.save(canchaMapper.toEntity(cancha)));
     }
 
-    public List<CanchaRes> getCanchas(CanchaFiltro filtro) {
-        Specification<Cancha> spec = canchaSpec.findAllSpecification(filtro);
-        return canchaRepo.findAll(spec).stream().map(canchaMapper::toRes).toList();
+    public List<CanchaRes> getCanchas() {
+        return canchaRepo.findAllByOrderByBarrioAscNombreAsc().stream().map(canchaMapper::toRes).toList();
     }
 }

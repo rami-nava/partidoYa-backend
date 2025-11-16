@@ -28,9 +28,8 @@ public class CanchaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<CanchaRes>> findAll(@ParameterObject @ModelAttribute
-                                                   CanchaFiltro filtro) {
-        return ResponseEntity.ok(canchaService.getCanchas(filtro));
+    public ResponseEntity<List<CanchaRes>> findAll() {
+        return ResponseEntity.ok(canchaService.getCanchas());
     }
 
 }

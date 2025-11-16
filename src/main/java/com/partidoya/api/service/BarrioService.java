@@ -23,7 +23,7 @@ public class BarrioService {
     }
 
     public List<BarrioRes> getBarrios() {
-        return barrioRepo.findAll().stream().map(barrioMapper::toRes).toList();
+        return barrioRepo.findAllByOrderByNombreAsc().stream().map(barrioMapper::toRes).toList();
     }
 
 }
