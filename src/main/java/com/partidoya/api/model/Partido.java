@@ -35,6 +35,7 @@ public abstract class Partido {
     private Usuario organizador;
     @OneToMany(mappedBy = "partido", cascade = CascadeType.ALL)
     private List<Descarte> descartes;
+    private String seriedad;
 
     protected abstract Boolean estaCompleto();
 

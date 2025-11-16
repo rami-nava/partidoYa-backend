@@ -10,7 +10,7 @@ public class DetalleJugadorRes {
     private String surname;
     private String celular;
     private Integer reputacion;
-    private String playStyle;
+   // private String playStyle;
     private String preferedPosition;
 
     public DetalleJugadorRes(Usuario usuario, String posicion){
@@ -18,7 +18,7 @@ public class DetalleJugadorRes {
         this.surname = usuario.getSurname();
         this.celular = usuario.getCelular();
         this.reputacion = usuario.calcularReputacion();
-        this.playStyle = usuario.getPlayStyle();
+        //this.playStyle = usuario.getPlayStyle();
         this.preferedPosition = posicion;
     }
 }

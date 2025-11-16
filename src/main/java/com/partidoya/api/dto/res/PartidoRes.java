@@ -25,4 +25,5 @@ public class PartidoRes {
     private List<String> posicionesFaltantes;
     private Integer reputacionMinima;
     private List<DetalleJugadorRes> detalleJugadores;
+    private String seriedad;
 }

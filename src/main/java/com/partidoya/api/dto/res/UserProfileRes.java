@@ -13,7 +13,7 @@ public class UserProfileRes {
     private String surname;
     private String userIdentifier;
     private String location;
-    private String playStyle;
+    //private String playStyle;
     private String preferedPosition;
     private String description;
     private Integer reputation;

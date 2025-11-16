@@ -26,6 +26,7 @@ public interface PartidoMapper {
             pr.setBarrio(partido.getBarrio());
             pr.setPuedeCancelar(partido.puedeCancelar());
             pr.setReputacionMinima(partido.getReputacionMinima());
+            pr.setSeriedad(partido.getSeriedad());
 
             if (partido instanceof PartidoJugadores) {
                 pr.setTipo("jugadores");
@@ -54,6 +55,7 @@ public interface PartidoMapper {
             pr.setBarrio(partido.getBarrio());
             pr.setPuedeCancelar(partido.puedeCancelar());
             pr.setReputacionMinima(partido.getReputacionMinima());
+            pr.setSeriedad(partido.getSeriedad());
 
             if (partido instanceof PartidoJugadores) {
                 pr.setTipo("jugadores");
@@ -96,6 +98,7 @@ public interface PartidoMapper {
             pj.setJugadoresFaltantes(partidoReq.getJugadoresFaltantes());
             pj.setPosicionesFaltantes(partidoReq.getPosicionesFaltantes());
             pj.setReputacionMinima(partidoReq.getReputacionMinima());
+            pj.setSeriedad(partidoReq.getSeriedad());
             return pj;
         } else if (partidoReq.getTipo().equals("equipo")) {
             PartidoEquipo pe = new PartidoEquipo();
@@ -107,6 +110,7 @@ public interface PartidoMapper {
             pe.setCancha(partidoReq.getCancha());
             pe.setBarrio(partidoReq.getBarrio());
             pe.setReputacionMinima(partidoReq.getReputacionMinima());
+            pe.setSeriedad(partidoReq.getSeriedad());
             return pe;
         } else {
             throw new IllegalArgumentException("Tipo de partido desconocido");

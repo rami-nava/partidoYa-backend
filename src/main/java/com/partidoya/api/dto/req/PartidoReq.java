@@ -20,4 +20,5 @@ public class PartidoReq {
     private Integer jugadoresFaltantes;
     private List<String> posicionesFaltantes;
     private Integer reputacionMinima;
+    private String seriedad;
 }

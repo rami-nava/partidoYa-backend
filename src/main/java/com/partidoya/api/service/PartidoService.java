@@ -39,7 +39,7 @@ public class PartidoService {
         return partidoMapper.toRes(partido);
     }
 
-    public List<PartidoRes> getPartidosJug(Long id) {
+    public List<PartidoRes> getPartidosJug(Long id, String seriedad) {
         Usuario user = userRepo.findById(id)
                 .orElseThrow(() -> new UsernameNotFoundException("Couldnt get user profile"));
         Integer reputacionUsuario = user.calcularReputacion();
@@ -47,6 +47,7 @@ public class PartidoService {
         List<PartidoJugadores> partidos = partidoRepo.findPartidosJugadores(LocalDate.now(), LocalTime.now(),user.getId()).stream()
                 .filter(pj -> pj.getJugadoresFaltantes() > 0 && pj.getJugadores().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
                 .filter(pj -> pj.getDescartes().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
+                .filter(pj -> pj.getSeriedad().equals(seriedad))
                 .filter(pj -> pj.getReputacionMinima() <= reputacionUsuario)
                 .collect(Collectors.toList());
 
@@ -54,13 +55,14 @@ public class PartidoService {
     }
 
     @Transactional
-    public List<PartidoRes> getPartidosEqui(Long id) {
+    public List<PartidoRes> getPartidosEqui(Long id, String seriedad) {
         Usuario user = userRepo.findById(id)
                 .orElseThrow(() -> new UsernameNotFoundException("Couldnt get user profile"));
         Integer reputacionUsuario = user.calcularReputacion();
 
         List<PartidoEquipo> partidos = partidoRepo.findPartidosEquipo(LocalDate.now(), LocalTime.now(),user.getId())
                 .stream().filter(pe -> pe.getDescartes().stream().noneMatch(j -> j.getUsuario().getId().equals(user.getId())))
+                .filter(pe -> pe.getSeriedad().equals(seriedad))
                 .filter(pe -> pe.getReputacionMinima() <= reputacionUsuario)
                 .collect(Collectors.toList());
 

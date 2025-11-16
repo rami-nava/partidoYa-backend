@@ -22,8 +22,8 @@ public class UserProfileReq {
     @Schema(example = "Villa Soldati")
     private String location;
 
-    @Schema(example = "COMPETITIVO")
-    private String playStyle;
+    //@Schema(example = "COMPETITIVO")
+    //private String playStyle;
 
     @Schema(example = "Enganche")
     private String preferedPosition;

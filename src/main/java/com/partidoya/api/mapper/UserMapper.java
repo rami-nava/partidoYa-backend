@@ -46,8 +46,8 @@ public interface UserMapper {
             usuario.setDescription(userProfileReq.getDescription());
         if (userProfileReq.getPreferedPosition() != null)
             usuario.setPreferedPosition(userProfileReq.getPreferedPosition());
-        if (userProfileReq.getPlayStyle() != null)
-            usuario.setPlayStyle(userProfileReq.getPlayStyle());
+       // if (userProfileReq.getPlayStyle() != null)
+        //    usuario.setPlayStyle(userProfileReq.getPlayStyle());
         if (userProfileReq.getCelular() != null)
             usuario.setCelular(userProfileReq.getCelular());
 

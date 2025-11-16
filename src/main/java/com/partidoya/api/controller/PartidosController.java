@@ -24,16 +24,26 @@ public class PartidosController {
         return new ResponseEntity<>(partidoService.create(partido, user), HttpStatus.CREATED);
     }
 
-    @GetMapping("/jugadores")
-    public ResponseEntity<List<PartidoRes>> findAllJug() {
+    @GetMapping("/jugadores/competitivo")
+    public ResponseEntity<List<PartidoRes>> findAllJugCompetitivo() {
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        return ResponseEntity.ok(partidoService.getPartidosJug(user.getId()));
+        return ResponseEntity.ok(partidoService.getPartidosJug(user.getId(),"COMPETITIVO"));
+    }
+    @GetMapping("/jugadores/recreativo")
+    public ResponseEntity<List<PartidoRes>> findAllJugRecreativo() {
+        Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return ResponseEntity.ok(partidoService.getPartidosJug(user.getId(),"RECREATIVO"));
     }
 
-    @GetMapping("/equipo")
-    public ResponseEntity<List<PartidoRes>> findAllEqui() {
+    @GetMapping("/equipo/competitivo")
+    public ResponseEntity<List<PartidoRes>> findAllEquiCompetitivo() {
         Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        return ResponseEntity.ok(partidoService.getPartidosEqui(user.getId()));
+        return ResponseEntity.ok(partidoService.getPartidosEqui(user.getId(),"COMPETITIVO"));
+    }
+    @GetMapping("/equipo/recreativo")
+    public ResponseEntity<List<PartidoRes>> findAllEquiRecreativo() {
+        Usuario user = (Usuario) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return ResponseEntity.ok(partidoService.getPartidosEqui(user.getId(),"RECREATIVO"));
     }
 
 
